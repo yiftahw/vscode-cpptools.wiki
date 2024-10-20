@@ -4,7 +4,7 @@
 
 # `CMake Tools` solution is limited
 - must use `CMake` as the build system  
-- must use `CMake Tools` to build your project (running `cmake ..`, `make` on your project will not cause `CMake Tools` to merge the generated db files)
+- must use VSCode's `CMake Tools` to build your project (running `cmake ..`, `make` on your project will not cause `CMake Tools` to merge the generated db files)
 
 # Settings Implementation Suggestion:
 - define the following entries in `.vscode/settings.json`:  
