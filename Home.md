@@ -33,3 +33,9 @@
 - the `C/C++` extension doesn't know when a build is started (or finished), so it actively observes for changes in the user-defined `compileCommands` files.
   - continuously stating multiple directories and subdirectories **might** create a non-negligible and persistent CPU load.
   - continuously stating build directories **will** create many false positive events during compilation processes that take more than a few seconds.
+
+# Error Handling  
+## files defined in `"sources"` don't exist  
+- todo  
+## Number of file watchers exceeded  
+- todo  
