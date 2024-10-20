@@ -29,4 +29,7 @@
 - defining `compileCommands` in configurations will mask the single merged file as some configuration is always selected.
 
 # Why are glob patterns not supported?
-- fill me with data
+- the `CMake Tools` extension (probably) supports glob patterns without consuming heavy CPU resources as it only tries to search for `compile_commands.json` files when a a target build is finished succesfully. (one time per build)
+- the `C/C++` extension doesn't know when a build is started (or finished), so it actively observes for changes in the user-defined `compileCommands` files.
+  - continuously stating multiple directories and subdirectories **might** create a non-negligible and persistent CPU load.
+  - continuously stating build directories **will** create many false positive events during compilation processes that take more than a few seconds.
