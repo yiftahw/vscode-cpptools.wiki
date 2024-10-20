@@ -2,7 +2,7 @@
 - [CMake pull request: `compdb: mergedCompileCommands for CMake subprojects`](https://github.com/microsoft/vscode-cmake-tools/pull/2029)
 - [cpptools issue: `Support multiple compile commands files per project`](https://github.com/microsoft/vscode-cpptools/issues/7029)
 
-# Implementation Suggestion:
+# Settings Implementation Suggestion:
 - define the following entries in `.vscode/settings.json`:  
 ```jsonc
     "C_Cpp.default.compileCommands": "${workspaceFolder}/build/merged_compile_commands.json", // already implemented
