@@ -24,7 +24,9 @@
 - `"C_Cpp.default.compileCommands"` can also be ignored and overridden to `C_cpp.mergeCompileCommands.destination` (not mandatory) 
 
 # Why not use paths already defined in `.vscode/c_cpp_properties.json` configurations?
-- fill me with data
+- paths defined in `c_cpp_properties.json` are specific for a configuration, each maybe having one `compileCommands` path.
+- `C_Cpp.default.compileCommands` from `.vscode/settings.json` is only used if exists, and the selected configuration didn't define a `compileCommands`.
+- defining paths in configurations will mask the single merged file as some configuration is always selected.
 
 # Why are glob patterns not supported?
 - fill me with data
