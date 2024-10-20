@@ -6,23 +6,26 @@
 - must use `CMake` as the build system  
 - must use VSCode's `CMake Tools` to build your project (running `cmake ..`, `make` on your project will not cause `CMake Tools` to merge the generated db files)
 
-# Settings Implementation Suggestion:
+# Concept and Implementation Suggestion:
+### Extension Settings:
 - define the following entries in `.vscode/settings.json`:  
 ```jsonc
     // already implemented
     "C_Cpp.default.compileCommands": "${workspaceFolder}/build/merged_compile_commands.json",
     // new
     "C_cpp.mergeCompileCommands": { 
-        "source": [
+        "sources": [
             "${workspaceFolder}/build/proj1/compile_commands.json",
             "${workspaceFolder}/build/proj2/compile_commands.json",
         ],
         "destination": "${workspaceFolder}/build/merged_compile_commands.json"
     },
 ```
-- `"C_Cpp.default.compileCommands"` is not changed to accept a list for backwards compatibility, specifying multiple sources will not inform where the destination file should be saved.
-- `"C_Cpp.default.compileCommands"` can also be ignored and overridden to `C_cpp.mergeCompileCommands.destination` (not mandatory) 
-
+- `"C_Cpp.default.compileCommands"` is not changed (to a list) for backwards compatibility, specifying multiple sources will not inform where the destination file should be saved.
+- `"C_Cpp.default.compileCommands"` can also be ignored and overridden to `C_cpp.mergeCompileCommands.destination` (not mandatory)  
+### Implementation:
+- File watchers are constructed for each entry in `"C_cpp.mergeCompileCommands.sources"`
+- When a file watcher event is triggered on any of the sources, we try to collect them all and merge to a single file, with the same merging strategy  used in `CMake Tools`.  
 # Why not use paths already defined in `.vscode/c_cpp_properties.json` configurations?
 - paths defined in `c_cpp_properties.json` are specific for a configuration, each maybe having one `compileCommands` path.
 - `C_Cpp.default.compileCommands` from `.vscode/settings.json` is only used if the selected configuration didn't define a `compileCommands`.
