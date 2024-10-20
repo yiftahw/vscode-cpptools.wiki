@@ -20,6 +20,7 @@
         "destination": "${workspaceFolder}/build/merged_compile_commands.json"
     },
 ```
+- `"C_Cpp.default.compileCommands"` is not changed to an array for backwards compatibility, specifying multiple sources will not inform where the destination file should be saved.
 - `"C_Cpp.default.compileCommands"` can also be ignored and overridden to `C_cpp.mergeCompileCommands.destination` (not mandatory) 
 
 # Why not use paths already defined in `.vscode/c_cpp_properties.json` configurations?
