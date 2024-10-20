@@ -3,7 +3,7 @@
 - [cpptools issue: `Support multiple compile commands files per project`](https://github.com/microsoft/vscode-cpptools/issues/7029)
 
 # `CMake Tools` solution is limited
-- must use `CMake` as the build systems  
+- must use `CMake` as the build system  
 - must use `CMake Tools` to build your project (running `cmake ..`, `make` on your project will not cause `CMake Tools` to merge the generated db files)
 
 # Settings Implementation Suggestion:
